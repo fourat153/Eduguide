@@ -34,6 +34,9 @@ class User(Base):
     )
 
     # Relationships
+    confirmation_codes: Mapped[list["ConfirmationCode"]] = relationship(
+        back_populates="user"
+    )
     courses: Mapped[list["Course"]] = relationship(back_populates="author")
     comments: Mapped[list["Comment"]] = relationship(back_populates="user")
     documents: Mapped[list["Document"]] = relationship(back_populates="user")

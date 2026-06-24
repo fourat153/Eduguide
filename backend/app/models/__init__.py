@@ -2,6 +2,7 @@ from app.database import Base
 from app.models.book import Book
 from app.models.book_enrollment import BookEnrollment
 from app.models.comment import Comment
+from app.models.confirmation_code import ConfirmationCode
 from app.models.course import Course
 from app.models.course_plan_access import CoursePlanAccess
 from app.models.document import Document
@@ -23,6 +24,7 @@ __all__ = [
     "Book",
     "BookEnrollment",
     "Comment",
+    "ConfirmationCode",
     "Course",
     "CoursePlanAccess",
     "Document",
