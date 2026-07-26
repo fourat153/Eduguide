@@ -1,19 +1,10 @@
-# Virtual environment
-venv/
-.venv/
-env/
+# Build output
+bin/
+obj/
 
-# Environment variables
-.env
-
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.egg-info/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
+# Local secrets (equivalent of the old .env — never commit real credentials)
+appsettings.Development.json
+appsettings.*.local.json
 
 # SQLite (local)
 *.db
@@ -21,3 +12,6 @@ __pycache__/
 # IDE
 .idea/
 .vscode/
+
+# .NET user-specific files
+*.user

@@ -2,7 +2,52 @@
   "permissions": {
     "allow": [
       "Bash(venv/Scripts/python.exe -c ' *)",
-      "Bash(venv/Scripts/python.exe -m alembic revision --autogenerate -m \"initial schema from ERD\")"
+      "Bash(venv/Scripts/python.exe -m alembic revision --autogenerate -m \"initial schema from ERD\")",
+      "Bash(dotnet --version)",
+      "Bash(dotnet --list-sdks)",
+      "Bash(dotnet new *)",
+      "Bash(dotnet sln *)",
+      "Bash(dotnet add *)",
+      "Bash(mkdir -p \"c:/Users/goku/Desktop/projects/edguif/Eduguide/backend/src/Eduguide.Api/Enums\" \"c:/Users/goku/Desktop/projects/edguif/Eduguide/backend/src/Eduguide.Api/Models\" \"c:/Users/goku/Desktop/projects/edguif/Eduguide/backend/src/Eduguide.Api/Data\")",
+      "Bash(dotnet build *)",
+      "Bash(dotnet tool *)",
+      "Bash(git rm *)",
+      "Bash(dotnet remove *)",
+      "Bash(mkdir -p Eduguide.Domain/Entities Eduguide.Domain/Enums Eduguide.Infrastructure/Data Eduguide.Infrastructure/Config)",
+      "Bash(mv Eduguide.Api/Models/*.cs Eduguide.Domain/Entities/)",
+      "Bash(mv Eduguide.Api/Enums/*.cs Eduguide.Domain/Enums/)",
+      "Bash(mv Eduguide.Api/Data/EduguideDbContext.cs Eduguide.Infrastructure/Data/)",
+      "Bash(mv Eduguide.Api/Config/AppSettings.cs Eduguide.Infrastructure/Config/)",
+      "Bash(sed -i 's/namespace Eduguide\\\\.Api\\\\.Models;/namespace Eduguide.Domain.Entities;/' Entities/*.cs)",
+      "Bash(sed -i 's/namespace Eduguide\\\\.Api\\\\.Enums;/namespace Eduguide.Domain.Enums;/' Enums/*.cs)",
+      "Bash(sed -i 's/using Eduguide\\\\.Api\\\\.Enums;/using Eduguide.Domain.Enums;/' Entities/*.cs)",
+      "Bash(mv Eduguide.Api/Migrations Eduguide.Infrastructure/Migrations)",
+      "Bash(sed -i 's/Models\\\\.Task/Entities.Task/g' Eduguide.Domain/Entities/Lesson.cs Eduguide.Infrastructure/Data/EduguideDbContext.cs Eduguide.Infrastructure/Migrations/*.cs)",
+      "Bash(sed -i 's/using Eduguide\\\\.Api\\\\.Models;/using Eduguide.Domain.Entities;/' Eduguide.Infrastructure/Data/EduguideDbContext.cs)",
+      "Bash(sed -i 's/namespace Eduguide\\\\.Api\\\\.Data;/namespace Eduguide.Infrastructure.Data;/' Eduguide.Infrastructure/Data/EduguideDbContext.cs)",
+      "Bash(sed -i 's/namespace Eduguide\\\\.Api\\\\.Config;/namespace Eduguide.Infrastructure.Config;/' Eduguide.Infrastructure/Config/AppSettings.cs)",
+      "Bash(rm -rf Eduguide.Infrastructure/Migrations)",
+      "Bash(rmdir Eduguide.Api/Migrations)",
+      "Bash(xargs rm -rf)",
+      "Bash(dotnet restore *)",
+      "Read(//c/Program Files/dotnet/shared/Microsoft.AspNetCore.App/**)",
+      "Read(//c/Program Files/dotnet/shared/**)",
+      "Bash(dotnet list *)",
+      "Bash(PGPASSWORD=1234 psql -h localhost -p 5433 -U postgres -d eduguide -tAc \"SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename;\")",
+      "Bash(PGPASSWORD=1234 psql -h localhost -p 5433 -U postgres -d eduguide -tAc \"SELECT 'users', count\\(*\\) FROM users UNION ALL SELECT 'courses', count\\(*\\) FROM courses UNION ALL SELECT 'books', count\\(*\\) FROM books UNION ALL SELECT 'subscription', count\\(*\\) FROM subscription UNION ALL SELECT 'payment', count\\(*\\) FROM payment UNION ALL SELECT 'confirmation_codes', count\\(*\\) FROM confirmation_codes;\")",
+      "Bash(PGPASSWORD=1234 psql -h localhost -p 5433 -U postgres -d eduguide -tAc \"SELECT column_name, data_type, udt_name FROM information_schema.columns WHERE table_name='users' AND column_name IN \\('role','is_active','is_verified'\\);\")",
+      "Bash(PGPASSWORD=1234 psql -h localhost -p 5433 -U postgres -d eduguide -tAc \"SELECT id, role, is_active, is_verified FROM users;\")",
+      "Bash(PGPASSWORD=1234 psql -h localhost -p 5433 -U postgres -d eduguide -c \"DROP SCHEMA public CASCADE; CREATE SCHEMA public; GRANT ALL ON SCHEMA public TO postgres; GRANT ALL ON SCHEMA public TO public;\")",
+      "Bash(PGPASSWORD=1234 psql -h localhost -p 5433 -U postgres -d eduguide -tAc \"SELECT count\\(*\\) || ' tables' FROM pg_tables WHERE schemaname='public';\")",
+      "Bash(PGPASSWORD=1234 psql -h localhost -p 5433 -U postgres -d eduguide -tAc \"SELECT indexname, indexdef FROM pg_indexes WHERE indexname IN \\('uq_book_enrollment_active','uq_subscription_active_user'\\);\")",
+      "Bash(PGPASSWORD=1234 psql -h localhost -p 5433 -U postgres -d eduguide -tAc \"SELECT column_name, data_type FROM information_schema.columns WHERE table_name='users' ORDER BY ordinal_position;\")",
+      "Bash(curl -s http://localhost:5076/)",
+      "Bash(curl -s http://localhost:5076/health)",
+      "Bash(powershell.exe -Command 'Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '\\\\''*Eduguide.Api*'\\\\'' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }')",
+      "Bash(powershell.exe -Command 'Get-NetTCPConnection -LocalPort 5076 -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue }; '\\\\''done'\\\\''')"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\goku\\Desktop\\projects\\edguif\\Eduguide\\backend\\src\\Eduguide.Api"
     ]
   }
 }
